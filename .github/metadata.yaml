@@ -1,0 +1,8 @@
+description: "Composable boolean-algebra predicates with contravariant key-path pullback and sequence quantifiers for Swift."
+topics:
+  - primitives
+  - predicate
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: atoms
