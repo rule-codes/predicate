@@ -271,9 +271,21 @@ extension Predicate {
         }
     }
 
+    @available(*, deprecated, message: "rewrite: optional($0, default: $1 ? .accepted : .rejected)")
+    @inlinable
+    public static func optional(_ predicate: Predicate, default defaultValue: Bool) -> Predicate<T?> {
+        Self.optional(predicate, default: defaultValue ? .accepted : .rejected)
+    }
+
     @inlinable
     public func optional(default verdict: Verdict) -> Predicate<T?> {
         Self.optional(self, default: verdict)
+    }
+
+    @available(*, deprecated, message: "rewrite: optional(default: $0 ? .accepted : .rejected)")
+    @inlinable
+    public func optional(default defaultValue: Bool) -> Predicate<T?> {
+        self.optional(default: defaultValue ? .accepted : .rejected)
     }
 }
 
@@ -285,10 +297,24 @@ extension Predicate {
         Predicate<S> { $0.allSatisfy(predicate) }
     }
 
+    @available(*, deprecated, renamed: "all(_:)")
+    @inlinable
+    public static func forAll<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
+    where S.Element == T {
+        Self.all(predicate)
+    }
+
     @inlinable
     public static func any<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
     where S.Element == T {
         Predicate<S> { $0.contains(where: predicate) }
+    }
+
+    @available(*, deprecated, renamed: "any(_:)")
+    @inlinable
+    public static func forAny<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
+    where S.Element == T {
+        Self.any(predicate)
     }
 
     @inlinable
@@ -297,9 +323,22 @@ extension Predicate {
         Predicate<S> { !$0.contains(where: predicate) }
     }
 
+    @available(*, deprecated, renamed: "none(_:)")
+    @inlinable
+    public static func forNone<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
+    where S.Element == T {
+        Self.none(predicate)
+    }
+
     @inlinable
     public func all<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
         Self.all(self)
+    }
+
+    @available(*, deprecated, renamed: "all()")
+    @inlinable
+    public func forAll<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
+        self.all()
     }
 
     @inlinable
@@ -307,8 +346,20 @@ extension Predicate {
         Self.any(self)
     }
 
+    @available(*, deprecated, renamed: "any()")
+    @inlinable
+    public func forAny<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
+        self.any()
+    }
+
     @inlinable
     public func none<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
         Self.none(self)
+    }
+
+    @available(*, deprecated, renamed: "none()")
+    @inlinable
+    public func forNone<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
+        self.none()
     }
 }
