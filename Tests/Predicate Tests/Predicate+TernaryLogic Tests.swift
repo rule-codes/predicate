@@ -352,21 +352,21 @@
 
             @Test
             func `optional lifting with default returns false`() {
-                let lifted = isEven.optional(default: false)
+                let lifted = isEven.optional(default: .rejected)
                 let result = lifted(nil)
                 #expect(result == false)
             }
 
             @Test
             func `optional lifting with default returns true`() {
-                let lifted = isEven.optional(default: true)
+                let lifted = isEven.optional(default: .accepted)
                 let result = lifted(nil)
                 #expect(result == true)
             }
 
             @Test
             func `both approaches agree on non nil values`() {
-                let lifted = isEven.optional(default: false)
+                let lifted = isEven.optional(default: .rejected)
 
                 let ternaryResult: Bool? = isEven(4 as Int?)
                 let liftedResult = lifted(4)

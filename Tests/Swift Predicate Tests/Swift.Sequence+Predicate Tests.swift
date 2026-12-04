@@ -21,18 +21,18 @@ extension `Swift.Sequence+Predicate Tests` {
         @Test func `quantifiers short circuit and advance a single pass source`() {
             let source = Stream()
             let belowTwo = Predicate<Int> { $0 < 2 }
-            let all: Predicate<Stream> = belowTwo.forAll()
+            let all: Predicate<Stream> = belowTwo.all()
             #expect(!all(source))
             #expect(source.reads == 3)
             #expect(source.nextValue == 3)
 
             let three = Predicate<Int> { $0 == 3 }
-            let any: Predicate<Stream> = three.forAny()
+            let any: Predicate<Stream> = three.any()
             #expect(any(source))
             #expect(source.reads == 4)
 
             let four = Predicate<Int> { $0 == 4 }
-            let none: Predicate<Stream> = four.forNone()
+            let none: Predicate<Stream> = four.none()
             #expect(!none(source))
             #expect(source.reads == 5)
         }

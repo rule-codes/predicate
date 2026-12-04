@@ -264,51 +264,51 @@ extension Predicate where T: ~Copyable & ~Escapable {
 extension Predicate {
 
     @inlinable
-    public static func optional(_ predicate: Predicate, default defaultValue: Bool) -> Predicate<T?> {
+    public static func optional(_ predicate: Predicate, default verdict: Verdict) -> Predicate<T?> {
         Predicate<T?> { value in
-            guard let value else { return defaultValue }
+            guard let value else { return verdict == .accepted }
             return predicate.evaluate(value)
         }
     }
 
     @inlinable
-    public func optional(default defaultValue: Bool) -> Predicate<T?> {
-        Self.optional(self, default: defaultValue)
+    public func optional(default verdict: Verdict) -> Predicate<T?> {
+        Self.optional(self, default: verdict)
     }
 }
 
 extension Predicate {
 
     @inlinable
-    public static func forAll<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
+    public static func all<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
     where S.Element == T {
         Predicate<S> { $0.allSatisfy(predicate) }
     }
 
     @inlinable
-    public static func forAny<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
+    public static func any<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
     where S.Element == T {
         Predicate<S> { $0.contains(where: predicate) }
     }
 
     @inlinable
-    public static func forNone<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
+    public static func none<S: Swift::Sequence>(_ predicate: Predicate) -> Predicate<S>
     where S.Element == T {
         Predicate<S> { !$0.contains(where: predicate) }
     }
 
     @inlinable
-    public func forAll<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
-        Self.forAll(self)
+    public func all<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
+        Self.all(self)
     }
 
     @inlinable
-    public func forAny<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
-        Self.forAny(self)
+    public func any<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
+        Self.any(self)
     }
 
     @inlinable
-    public func forNone<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
-        Self.forNone(self)
+    public func none<S: Swift::Sequence>() -> Predicate<S> where S.Element == T {
+        Self.none(self)
     }
 }
