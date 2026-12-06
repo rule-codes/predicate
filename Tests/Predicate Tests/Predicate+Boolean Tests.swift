@@ -44,7 +44,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = isEven && isPositive
             let p2 = isPositive && isEven
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -56,7 +56,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = (isEven && isPositive) && greaterThan5
             let p2 = isEven && (isPositive && greaterThan5)
 
-            (-10...20).forEach { n in
+            for n in (-10...20) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -66,7 +66,7 @@ extension `Predicate+Boolean Tests` {
 
             let p = isEven && Predicate { _ in true }
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p(n) == isEven(n))
             }
         }
@@ -76,7 +76,7 @@ extension `Predicate+Boolean Tests` {
 
             let p = isEven && Predicate { _ in false }
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p(n) == false)
             }
         }
@@ -123,7 +123,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = isEven || isNegative
             let p2 = isNegative || isEven
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -135,7 +135,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = (isEven || isNegative) || isZero
             let p2 = isEven || (isNegative || isZero)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -145,7 +145,7 @@ extension `Predicate+Boolean Tests` {
 
             let p = isEven || Predicate { _ in false }
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p(n) == isEven(n))
             }
         }
@@ -155,7 +155,7 @@ extension `Predicate+Boolean Tests` {
 
             let p = isEven || Predicate { _ in true }
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p(n) == true)
             }
         }
@@ -198,7 +198,7 @@ extension `Predicate+Boolean Tests` {
         func `NOT is involution`() {
             let doubleNegated = !(!isEven)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(doubleNegated(n) == isEven(n))
             }
         }
@@ -208,7 +208,7 @@ extension `Predicate+Boolean Tests` {
 
             let contradiction = isEven && !isEven
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(contradiction(n) == false)
             }
         }
@@ -218,7 +218,7 @@ extension `Predicate+Boolean Tests` {
 
             let tautology = isEven || !isEven
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(tautology(n) == true)
             }
         }
@@ -265,7 +265,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = isEven ^ isPositive
             let p2 = isPositive ^ isEven
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -277,7 +277,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = (isEven ^ isPositive) ^ isSmall
             let p2 = isEven ^ (isPositive ^ isSmall)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -295,7 +295,7 @@ extension `Predicate+Boolean Tests` {
             let nand = Predicate.nand(isEven, isPositive)
             let notAnd = !(isEven && isPositive)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(nand(n) == notAnd(n))
             }
         }
@@ -305,7 +305,7 @@ extension `Predicate+Boolean Tests` {
             let nand = isEven.nand(isPositive)
             let notAnd = !(isEven && isPositive)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(nand(n) == notAnd(n))
             }
         }
@@ -315,7 +315,7 @@ extension `Predicate+Boolean Tests` {
             let nor = Predicate.nor(isEven, isPositive)
             let notOr = !(isEven || isPositive)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(nor(n) == notOr(n))
             }
         }
@@ -325,7 +325,7 @@ extension `Predicate+Boolean Tests` {
             let nor = isEven.nor(isPositive)
             let notOr = !(isEven || isPositive)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(nor(n) == notOr(n))
             }
         }
@@ -343,7 +343,7 @@ extension `Predicate+Boolean Tests` {
             let implies = Predicate.implies(isEven, isPositive)
             let notOr = !isEven || isPositive
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(implies(n) == notOr(n))
             }
         }
@@ -353,7 +353,7 @@ extension `Predicate+Boolean Tests` {
             let implies = isEven.implies(isPositive)
             let notOr = !isEven || isPositive
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(implies(n) == notOr(n))
             }
         }
@@ -363,7 +363,7 @@ extension `Predicate+Boolean Tests` {
             let iff = Predicate.iff(isEven, isPositive)
             let notXor = !(isEven ^ isPositive)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(iff(n) == notXor(n))
             }
         }
@@ -373,7 +373,7 @@ extension `Predicate+Boolean Tests` {
             let iff = isEven.iff(isPositive)
             let notXor = !(isEven ^ isPositive)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(iff(n) == notXor(n))
             }
         }
@@ -393,7 +393,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = !(isEven && isPositive)
             let p2 = !isEven || !isPositive
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -404,7 +404,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = !(isEven || isPositive)
             let p2 = !isEven && !isPositive
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -424,7 +424,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = isEven && (isPositive || isSmall)
             let p2 = (isEven && isPositive) || (isEven && isSmall)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
@@ -435,7 +435,7 @@ extension `Predicate+Boolean Tests` {
             let p1 = isEven || (isPositive && isSmall)
             let p2 = (isEven || isPositive) && (isEven || isSmall)
 
-            (-10...10).forEach { n in
+            for n in (-10...10) {
                 #expect(p1(n) == p2(n))
             }
         }
