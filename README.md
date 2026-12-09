@@ -1,6 +1,6 @@
 # predicate
 
-Use this package when you need a reusable yes/no test over a value, including a borrowed `~Copyable` or `~Escapable` one. You can combine tests with Boolean operators, lift them over sequences, optionals, projections and optic folds, and pass them to `Swift.Sequence` matching operations. Start from `Predicate<T>`. For three-valued results, use `swift-logic` (`Logic.Ternary.Protocol`). For the projection and fold types themselves, use `swift-contramap` (`Contramap<Source, Target, Failure>`) and `swift-optic` (`Optic<Source, Target, Focus, Replacement>.Fold`).
+Use this package when you need a reusable yes/no test over a value, including a borrowed `~Copyable` or `~Escapable` one. You can combine tests with Boolean operators, lift them over sequences, optionals, projections and optic folds, and pass them to `Swift.Sequence` matching operations. Start from `Predicate<T>`. For three-valued results, use `logic` (`Logic.Ternary.Protocol`). For the projection and fold types themselves, use `contramap` (`Contramap<Source, Target, Failure>`) and `optic` (`Optic<Source, Target, Focus, Replacement>.Fold`).
 
 ## Laws
 
