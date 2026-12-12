@@ -56,7 +56,7 @@ extension Predicate where T: ~Copyable & ~Escapable {
             _ predicate: Predicate,
             _ project: @escaping (borrowing U) -> T
         ) -> Predicate<U> {
-            Predicate<U>(Contramap<U, T, Never>(project), satisfying: predicate)
+            Predicate<U> { source in predicate(project(source)) }
         }
 
         @inlinable
@@ -70,7 +70,7 @@ extension Predicate where T: ~Copyable & ~Escapable {
     extension Predicate {
         @inlinable
         public static func pullback<U>(_ predicate: Predicate, _ keyPath: KeyPath<U, T>) -> Predicate<U> {
-            Self.pullback(predicate) { $0[keyPath: keyPath] }
+            Predicate<U> { predicate($0[keyPath: keyPath]) }
         }
 
         @inlinable
