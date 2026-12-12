@@ -106,6 +106,7 @@ extension Predicate where T: ~Copyable & ~Escapable {
 
     extension Predicate where T: ~Copyable & ~Escapable {
 
+        @inlinable
         public init<
             Target: ~Copyable & ~Escapable,
             Focus: ~Copyable & ~Escapable,
@@ -123,6 +124,7 @@ extension Predicate where T: ~Copyable & ~Escapable {
             }
         }
 
+        @inlinable
         public init<
             Target: ~Copyable & ~Escapable,
             Focus: ~Copyable & ~Escapable,
