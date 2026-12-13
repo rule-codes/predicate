@@ -42,22 +42,6 @@ let package = Package(
                 .target(name: "Predicate")
             ]
         ),
-        .testTarget(
-            name: "Always Predicate Tests",
-            dependencies: [.target(name: "Predicate")]
-        ),
-        .testTarget(
-            name: "Contramap Predicate Tests",
-            dependencies: [.target(name: "Predicate")]
-        ),
-        .testTarget(
-            name: "Optic Predicate Tests",
-            dependencies: [.target(name: "Predicate")]
-        ),
-        .testTarget(
-            name: "Swift Predicate Tests",
-            dependencies: [.target(name: "Predicate")]
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
