@@ -191,14 +191,25 @@
             }
         }
 
+        @inline(never)
+        static func multiple(of factor: Int) -> Predicate<Int> { Predicate<Int> { $0 % factor == 0 } }
+
+        // CEILING: The predicate keeps the projection and the predicate in one closure context.
         @Test
         func `Predicate.pullback(_:_:)`() {
-            Self.record("Predicate.pullback(_:_:)", expected: 0) { Benchmark.consume(Predicate<Int>.pullback(Self.even) { (value: Int) in value + 1 }) }
+            let multiple = Self.multiple(of: 2)
+            Self.record("Predicate.pullback(_: Predicate, _: (borrowing U) -> T)", expected: 1) {
+                Benchmark.consume(Predicate<Int>.pullback(multiple) { (value: Int) in value + 1 })
+            }
         }
 
+        // CEILING: The predicate keeps the projection and the predicate in one closure context.
         @Test
         func `Predicate.pullback(_:)`() {
-            Self.record("Predicate.pullback(_:)", expected: 0) { Benchmark.consume(Self.even.pullback { (value: Int) in value + 1 }) }
+            let multiple = Self.multiple(of: 2)
+            Self.record("Predicate.pullback(_: (borrowing U) -> T)", expected: 1) {
+                Benchmark.consume(multiple.pullback { (value: Int) in value + 1 })
+            }
         }
 
         @Test
