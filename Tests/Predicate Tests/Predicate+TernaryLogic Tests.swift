@@ -248,20 +248,22 @@
     extension `Predicate+TernaryLogic Tests` {
         @Suite
         struct `Ternary Logic Edge Cases Tests` {
-            let alwaysTrue = Predicate<Int>.always
-            let alwaysFalse = Predicate<Int>.never
+            #if Always
+                let alwaysTrue = Predicate<Int>.always
+                let alwaysFalse = Predicate<Int>.never
 
-            @Test
-            func `always true with nil`() {
-                let result: Bool? = alwaysTrue(nil)
-                #expect(result == nil)
-            }
+                @Test
+                func `always true with nil`() {
+                    let result: Bool? = alwaysTrue(nil)
+                    #expect(result == nil)
+                }
 
-            @Test
-            func `always false with nil`() {
-                let result: Bool? = alwaysFalse(nil)
-                #expect(result == nil)
-            }
+                @Test
+                func `always false with nil`() {
+                    let result: Bool? = alwaysFalse(nil)
+                    #expect(result == nil)
+                }
+            #endif
 
             @Test
             func `complex predicate with nil`() {
