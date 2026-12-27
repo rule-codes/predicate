@@ -30,10 +30,10 @@ let package = Package(
         .target(
             name: "Predicate",
             dependencies: [
-                .product(name: "Logic", package: "logic"),
-                .product(name: "Contramap", package: "contramap"),
-                .product(name: "Always", package: "always"),
-                .product(name: "Optic", package: "optic"),
+                .product(name: "Logic", package: "logic", condition: .when(traits: ["Logic"])),
+                .product(name: "Contramap", package: "contramap", condition: .when(traits: ["Contramap"])),
+                .product(name: "Always", package: "always", condition: .when(traits: ["Always"])),
+                .product(name: "Optic", package: "optic", condition: .when(traits: ["Optic"])),
             ]
         ),
         .testTarget(
