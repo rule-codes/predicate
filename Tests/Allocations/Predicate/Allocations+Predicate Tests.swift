@@ -4,10 +4,8 @@
     import Testing
 
     extension Allocations {
-        // SAFETY: Both predicates are set once and never mutated; their closures capture nothing.
-        nonisolated(unsafe) static let even = Predicate<Int> { $0 % 2 == 0 }
-        // SAFETY: Set once and never mutated; its closure captures nothing.
-        nonisolated(unsafe) static let positive = Predicate<Int> { $0 > 0 }
+        static var even: Predicate<Int> { Predicate<Int> { $0 % 2 == 0 } }
+        static var positive: Predicate<Int> { Predicate<Int> { $0 > 0 } }
 
         @Test
         func `Predicate.callAsFunction(_:)`() {
@@ -173,11 +171,6 @@
             Self.record("Swift::Sequence.first(where:)", expected: 0) { Benchmark.consume((1...4).first(where: Self.even)) }
         }
 
-        // SAFETY: Set once and never mutated; its closure captures nothing.
-        nonisolated(unsafe) static let identity = Contramap<Int, Int, Never> { $0 }
-        // SAFETY: Set once and never mutated.
-        nonisolated(unsafe) static let fold = Optic<Int, Int, Int, Int>.Fold.identity
-
         @Test
         func `Predicate.init(_:)`() {
             Self.record("Predicate.init(_:)", expected: 0) { Benchmark.consume(Predicate<Int>(Always(true))) }
@@ -186,8 +179,9 @@
         // CEILING: The predicate keeps the projection and the predicate in one closure context.
         @Test
         func `Predicate.init(_:satisfying:)`() {
+            let identity = Contramap<Int, Int, Never> { $0 }
             Self.record("Predicate.init(_:satisfying:)", expected: 1) {
-                Benchmark.consume(Predicate<Int>(Self.identity, satisfying: Self.even))
+                Benchmark.consume(Predicate<Int>(identity, satisfying: Self.even))
             }
         }
 
@@ -220,16 +214,18 @@
         // CEILING: The predicate keeps the fold and the predicate in one closure context.
         @Test
         func `Predicate.init(allSatisfying:in:)`() {
+            let fold = Optic<Int, Int, Int, Int>.Fold.identity
             Self.record("Predicate.init(allSatisfying:in:)", expected: 1) {
-                Benchmark.consume(Predicate<Int>(allSatisfying: Self.even, in: Self.fold))
+                Benchmark.consume(Predicate<Int>(allSatisfying: Self.even, in: fold))
             }
         }
 
         // CEILING: The predicate keeps the fold and the predicate in one closure context.
         @Test
         func `Predicate.init(anySatisfying:in:)`() {
+            let fold = Optic<Int, Int, Int, Int>.Fold.identity
             Self.record("Predicate.init(anySatisfying:in:)", expected: 1) {
-                Benchmark.consume(Predicate<Int>(anySatisfying: Self.even, in: Self.fold))
+                Benchmark.consume(Predicate<Int>(anySatisfying: Self.even, in: fold))
             }
         }
     }
