@@ -22,7 +22,7 @@ extension Predicate where T: ~Copyable & ~Escapable {
     extension Predicate where T: ~Copyable & ~Escapable {
         @inlinable
         public init(_ constant: Always<Bool>) {
-            self.init { _ in constant.value }
+            self.init { input in constant(input) }
         }
 
         @inlinable
